@@ -49,10 +49,15 @@ public class FileReader
 
     public List<long> GetLinesAsLong()
     {
-        List<long> returnList = RawData.Select(long.Parse).ToList();
-
-        return returnList;
+        return RawData.Select(long.Parse).ToList();
     }
+
+    public List<int> GetLinesAsInt()
+    {
+        return RawData.Select(int.Parse).ToList();
+
+    }
+
 
     public int Lines() => RawData.Count;
     public int Columns() => RawData[0].Length;
