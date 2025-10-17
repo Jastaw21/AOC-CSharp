@@ -9,6 +9,11 @@ public class Solution
     }
 
     public string day { get; }
+
+    public int dayInt()
+    {
+        return int.Parse(day);
+    }
     protected FileReader data { get; }
 
     protected virtual long Part1()

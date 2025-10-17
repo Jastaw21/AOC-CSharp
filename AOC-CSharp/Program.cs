@@ -9,11 +9,11 @@ namespace _2020
     {
         static void Main(string[] args)
         {
-            List<string> desiredToRun = ["9"];
+            List<string> desiredToRun = ["10"];
             var individualDayTypes = Assembly.GetExecutingAssembly()
                 .GetTypes()
                 .Where(t => t.IsClass && !t.IsAbstract && t.IsSubclassOf(typeof(Solution)))
-                .OrderBy(t => ((Solution)Activator.CreateInstance(t)).day);
+                .OrderBy(t => ((Solution)Activator.CreateInstance(t)).dayInt());
 
 
             foreach (var dayType in individualDayTypes)
