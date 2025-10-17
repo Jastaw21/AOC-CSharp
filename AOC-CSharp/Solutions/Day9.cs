@@ -15,8 +15,8 @@ public class Day9() : Solution("9")
             var relevantLines = data.RawData[start..index];
             List<long> relevantNumbers = [];
             relevantNumbers.AddRange(relevantLines.Select(long.Parse));
-            long target = long.Parse(data.RawData[index]);
-            long[] matchingPair = Helpers.GetPairThatSum(relevantNumbers, target);
+            var target = long.Parse(data.RawData[index]);
+            var matchingPair = Helpers.GetPairThatSum(relevantNumbers, target);
 
             if (matchingPair.Length == 0) 
                 
@@ -34,6 +34,41 @@ public class Day9() : Solution("9")
 
     protected override long Part2()
     {
-        return base.Part2();
+        var targetNumber = Part1();
+        var longData = data.GetLinesAsLong();
+
+        var rangeStart = 0;
+        var rangeEnd = 0;
+        for (var startPoint = 0; startPoint < longData.Count-1; startPoint++)
+        {
+            var endPoint = startPoint + 1;
+            var sum = longData[startPoint] + longData[endPoint];
+            while (endPoint < longData.Count - 1)
+            {
+                sum += longData[++endPoint];
+
+                // we've burst
+                if (sum > targetNumber)
+                {
+                    break;
+                }
+
+                if (sum == targetNumber)
+                {
+                    rangeStart = startPoint;
+                    rangeEnd = endPoint;
+                }
+
+
+            }
+        }
+
+        rangeEnd++;
+        var contiguousRange = longData[rangeStart..rangeEnd];
+        contiguousRange.Sort();
+
+
+
+        return contiguousRange[0] + contiguousRange[^1];
     }
 }
