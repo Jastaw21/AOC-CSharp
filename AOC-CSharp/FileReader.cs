@@ -47,6 +47,13 @@ public class FileReader
         return joinedBlankRowSep;
     }
 
+    public List<long> GetLinesAsLong()
+    {
+        List<long> returnList = RawData.Select(long.Parse).ToList();
+
+        return returnList;
+    }
+
     public int Lines() => RawData.Count;
     public int Columns() => RawData[0].Length;
 
