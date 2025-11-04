@@ -8,15 +8,15 @@ public struct MatchingPair()
 
 public class Day1() : Solution("1")
 {
-    private MatchingPair GetPairThatSumTo(int TargetSum)
+    private MatchingPair GetPairThatSumTo(int targetSum)
     {
         MatchingPair returnValue;
 
-        foreach (var value in data.RawData)
+        foreach (var value in Data.RawData)
         {
-            var remainingSum = TargetSum - int.Parse(value);
+            var remainingSum = targetSum - int.Parse(value);
 
-            foreach (var otherValue in data.RawData)
+            foreach (var otherValue in Data.RawData)
             {
                 if (int.Parse(otherValue) == remainingSum)
                 {
@@ -32,35 +32,36 @@ public class Day1() : Solution("1")
         return returnValue;
     }
 
-    protected override long Part1()
+    protected override IAnswer Part1()
     {
-        foreach (var value in data.RawData)
+        foreach (var value in Data.RawData)
         {
             var remainingSum = 2020 - int.Parse(value);
 
-            foreach (var otherValue in data.RawData)
+            foreach (var otherValue in Data.RawData)
             {
-                if (int.Parse(otherValue) == remainingSum)
-                {
-                    Console.WriteLine("Val {0}, Other Val {1}", value, otherValue);
-                    return int.Parse(value) * int.Parse(otherValue);
-                }
+                if (int.Parse(otherValue) != remainingSum) continue;
+                
+                Console.WriteLine("Val {0}, Other Val {1}", value, otherValue);
+                var returnValue = int.Parse(value) * int.Parse(otherValue);
+                return new Answer<int>(returnValue,"Part 1");
             }
         }
 
         return base.Part1();
     }
 
-    protected override long Part2()
+    protected override IAnswer Part2()
     {
-        foreach (var value in data.RawData)
+        foreach (var value in Data.RawData)
         {
             var remainingSum = 2020 - int.Parse(value);
             var mp = GetPairThatSumTo(remainingSum);
 
             if (mp.Value1 != -1 && mp.Value2 != -1)
             {
-                return int.Parse(value) * mp.Value1 * mp.Value2;
+                var returnValue = int.Parse(value) * mp.Value1 * mp.Value2;
+                return new Answer<int>(returnValue,"Part 2"); 
             }
         }
 

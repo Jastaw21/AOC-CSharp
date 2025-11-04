@@ -2,9 +2,9 @@
 
 public class Day10() : Solution("10")
 {
-    protected override long Part1()
+    protected override IAnswer Part1()
     {
-        var joltages = data.GetLinesAsInt();
+        var joltages = Data.GetLinesAsInt();
         joltages.Sort();
         var steps = new List<int>();
         var start = 0;
@@ -30,10 +30,10 @@ public class Day10() : Solution("10")
             }
         }
       
-        return oneStepCount * threeStepCount;
+        return new Answer<int>(oneStepCount * threeStepCount,"Part 1");
     }
 
-    protected override long Part2()
+    protected override IAnswer Part2()
     {
         return base.Part2();
     }

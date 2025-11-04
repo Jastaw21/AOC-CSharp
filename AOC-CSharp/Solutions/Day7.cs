@@ -157,7 +157,7 @@ public class Day7() : Solution("7")
     private List<Rule> Rules()
     {
         List<Rule> rules = [];
-        foreach (var line in data.RawData)
+        foreach (var line in Data.RawData)
         {
             LineParser lp = new LineParser(line);
             Rule result = (lp.Parse());
@@ -167,7 +167,7 @@ public class Day7() : Solution("7")
 
         return rules;
     }
-    protected override long Part1()
+    protected override IAnswer Part1()
     {
         var rules = Rules();
 
@@ -175,15 +175,15 @@ public class Day7() : Solution("7")
             .Distinct();
        
       
-        return eventualContainers.Count();
+        return new Answer<int>(eventualContainers.Count(),"Part 1");
     }
 
 
 
-    protected override long Part2()
+    protected override IAnswer Part2()
     {
         var rules = Rules();
         var res =  Containing("shiny gold", rules);
-        return res;
+        return new Answer<int>(res,"Part 2");
     }
 }

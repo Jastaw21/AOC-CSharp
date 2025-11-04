@@ -79,10 +79,10 @@ public class Day5() : Solution("5")
     {
         return GetRow(binaryString) * 8 + GetColumn(binaryString);
     }
-    protected override long Part1()
+    protected override IAnswer Part1()
     {
         var maxIDFound = 0;
-        foreach (var boardingPass in data.RawData)
+        foreach (var boardingPass in Data.RawData)
         {
             var result = GetSeatId(boardingPass);
             if (result > maxIDFound)
@@ -90,14 +90,14 @@ public class Day5() : Solution("5")
                 maxIDFound = result;
             }
         }
-        return maxIDFound;
+        return new Answer<int>(maxIDFound,"Part 1");
         
     }
 
-    protected override long Part2()
+    protected override IAnswer Part2()
     {
         var seatIDs = new List<int>();
-        foreach (var boardingPass in data.RawData)
+        foreach (var boardingPass in Data.RawData)
         {
             seatIDs.Add(GetSeatId(boardingPass));
             
@@ -110,10 +110,10 @@ public class Day5() : Solution("5")
         {
             if (seatIDs[i] - i > 45)
             {
-                return seatIDs[i] - 1;
+                return new Answer<int>(seatIDs[i] - 1,"Part 2");
             }
         }
 
-        return 0;
+        return new Answer<int>(0,"Part 2");
     }
 }

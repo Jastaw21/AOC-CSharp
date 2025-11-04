@@ -58,10 +58,10 @@ public class Password
 
 public class Day2() : Solution("2")
 {
-    protected override long Part1()
+    protected override IAnswer Part1()
     {
         var validCount = 0;
-        foreach (var password in data.RawData)
+        foreach (var password in Data.RawData)
         {
             var pw = new Password(password);
             if (pw.IsCompliantPartOne())
@@ -69,13 +69,13 @@ public class Day2() : Solution("2")
                 validCount++;
             }
         }
-        return validCount;
+        return new Answer<int>(validCount,"Part 1");
     }
 
-    protected override long Part2()
+    protected override IAnswer Part2()
     {
         var validCount = 0;
-        foreach (var password in data.RawData)
+        foreach (var password in Data.RawData)
         {
             var pw = new Password(password);
             if (pw.IsCompliantPartTwo())
@@ -83,6 +83,6 @@ public class Day2() : Solution("2")
                 validCount++;
             }
         }
-        return validCount;
+        return new Answer<int>(validCount,"Part 2");;
     }
 }

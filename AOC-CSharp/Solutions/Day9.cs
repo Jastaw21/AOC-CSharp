@@ -2,27 +2,27 @@
 
 public class Day9() : Solution("9")
 {
-    protected override long Part1()
+    protected override IAnswer Part1()
     {
         var windowLength = 25;
-        var preamble = data.RawData[..windowLength];
+        var preamble = Data.RawData[..windowLength];
 
         var index = windowLength;
         var start = index - windowLength;
         
-        while (index < data.Lines())
+        while (index < Data.Lines())
         {
-            var relevantLines = data.RawData[start..index];
+            var relevantLines = Data.RawData[start..index];
             List<long> relevantNumbers = [];
             relevantNumbers.AddRange(relevantLines.Select(long.Parse));
-            var target = long.Parse(data.RawData[index]);
+            var target = long.Parse(Data.RawData[index]);
             var matchingPair = Helpers.GetPairThatSum(relevantNumbers, target);
 
             if (matchingPair.Length == 0) 
                 
                 
             {
-                return target;
+                return new Answer<long>(target,"Part 1");
             }
 
             index++;
@@ -32,10 +32,11 @@ public class Day9() : Solution("9")
         return base.Part1();
     }
 
-    protected override long Part2()
+    protected override IAnswer Part2()
     {
-        var targetNumber = Part1();
-        var longData = data.GetLinesAsLong();
+        var part1Res = Part1() as Answer<long>;
+        var targetNumber = part1Res.Value;
+        var longData = Data.GetLinesAsLong();
 
         var rangeStart = 0;
         var rangeEnd = 0;
@@ -69,6 +70,6 @@ public class Day9() : Solution("9")
 
 
 
-        return contiguousRange[0] + contiguousRange[^1];
+        return new Answer<long>(contiguousRange[0] + contiguousRange[^1],"Part 2");
     }
 }

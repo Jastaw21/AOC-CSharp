@@ -14,8 +14,8 @@ public class Day3() : Solution("3")
 {
     private int getTreeCount(RowCol stepPlan)
     {
-        var lines = data.Lines();
-        var columns = data.Columns();
+        var lines = Data.Lines();
+        var columns = Data.Columns();
 
         var stepDown = stepPlan.Y;
         var stepAcross =stepPlan.X;
@@ -29,7 +29,7 @@ public class Day3() : Solution("3")
             currentLine += stepDown;
             currentColumn = (currentColumn + stepAcross) % columns;
 
-            var objectHere = data.RawData[currentLine][currentColumn];
+            var objectHere = Data.RawData[currentLine][currentColumn];
             if (objectHere == '#')
             {
                 trees++;
@@ -38,13 +38,13 @@ public class Day3() : Solution("3")
 
         return trees;
     }
-    protected override long Part1()
+    protected override IAnswer Part1()
     {
         var rowCol = new RowCol(3, 1);
-        return getTreeCount(rowCol);
+        return new Answer<int>(getTreeCount(rowCol),"Part 1");
     }
 
-    protected override long Part2()
+    protected override IAnswer Part2()
     {
         RowCol[] stepPlans =
         {
@@ -59,10 +59,8 @@ public class Day3() : Solution("3")
 
         foreach (var plan in stepPlans)
         {
-            var answerBefore = answer;
-            var result = getTreeCount(plan);
             answer *= getTreeCount(plan);
         }
-        return answer;
+        return new Answer<long>(answer,"Part 2");
     }
 }

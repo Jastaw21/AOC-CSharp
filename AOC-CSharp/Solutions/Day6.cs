@@ -2,9 +2,9 @@
 
 public class Day6() : Solution("6")
 {
-    protected override long Part1()
+    protected override IAnswer Part1()
     {
-        var groups = data.GetDataJoinedBlankRowSep();
+        var groups = Data.GetDataJoinedBlankRowSep();
 
         var sum = 0;
         foreach (var group in groups)
@@ -21,12 +21,12 @@ public class Day6() : Solution("6")
 
             sum += seenCharacters.Count;
         }
-        return sum;
+        return new Answer<int>(sum,"Part 1");
     }
 
-    protected override long Part2()
+    protected override IAnswer Part2()
     {
-        var groups = data.GetDataJoinedBlankRowSep();
+        var groups = Data.GetDataJoinedBlankRowSep();
 
         var sum = 0;
         foreach (var group in groups)
@@ -59,6 +59,6 @@ public class Day6() : Solution("6")
                 }
             }
         }
-        return sum;
+        return new Answer<int>(sum,"Part 2");
     }
 }

@@ -100,56 +100,56 @@ public class Computer
 
 public class Day8() : Solution("8")
 {
-    protected override long Part1()
+    protected override IAnswer Part1()
     {
         Computer computer = new Computer();
-        computer.ExecuteProgram(data.RawData);
-        return computer._accumulatorValue;
+        computer.ExecuteProgram(Data.RawData);
+        return new Answer<int>(computer._accumulatorValue,"Part 1");
     }
 
-    protected override long Part2()
+    protected override IAnswer Part2()
     {
-        var jmps = data.RawData.FindAll(line => line[..3] == "jmp");
-        var nops = data.RawData.FindAll(line => line[..3] == "nop");
+        var jmps = Data.RawData.FindAll(line => line[..3] == "jmp");
+        var nops = Data.RawData.FindAll(line => line[..3] == "nop");
 
         Computer computer = new Computer();
         
-        for (int line = 0; line < data.Lines(); line++)
+        for (int line = 0; line < Data.Lines(); line++)
         {
-            var instructionType = data.RawData[line][..3];
-            var originalInstruction = data.RawData[line];
+            var instructionType = Data.RawData[line][..3];
+            var originalInstruction = Data.RawData[line];
 
             if (instructionType == "jmp")
             {
                 // replace the instruction
-                data.RawData[line] = "nop" + data.RawData[line][3..];
+                Data.RawData[line] = "nop" + Data.RawData[line][3..];
                 
                 // try and execute the program
-                bool success = computer.ExecuteProgram(data.RawData);
+                bool success = computer.ExecuteProgram(Data.RawData);
                 
                 // restore the instruction
-                data.RawData[line] = originalInstruction;
+                Data.RawData[line] = originalInstruction;
 
                 if (success)
                 {
-                    return computer._accumulatorValue;
+                    return new Answer<int>(computer._accumulatorValue,"Part 2");
                 }
             }
             
             if (instructionType == "nop")
             {
                 // replace the instruction
-                data.RawData[line] = "jmp" + data.RawData[line][3..];
+                Data.RawData[line] = "jmp" + Data.RawData[line][3..];
                 
                 // try and execute the program
-                bool success = computer.ExecuteProgram(data.RawData);
+                bool success = computer.ExecuteProgram(Data.RawData);
                 
                 // restore the instruction
-                data.RawData[line] = originalInstruction;
+                Data.RawData[line] = originalInstruction;
 
                 if (success)
                 {
-                    return computer._accumulatorValue;
+                    return new Answer<int>(computer._accumulatorValue,"Part 2");
                 }
             }
         }

@@ -252,7 +252,7 @@ internal class Parser(string toParse)
 
 public class Day4() : Solution("4")
 {
-    protected override long Part1()
+    protected override IAnswer Part1()
     {
         var passports = GetPassports();
 
@@ -269,7 +269,7 @@ public class Day4() : Solution("4")
             }
         }
 
-        return validPassports;
+        return new Answer<int>(validPassports,"Part 1");
     }
 
     private List<string> GetPassports()
@@ -278,7 +278,7 @@ public class Day4() : Solution("4")
 
         var joinedLine = "";
         var isFirstLine = true;
-        foreach (var line in data.RawData)
+        foreach (var line in Data.RawData)
         {
             // we've encountered a blank row, add what we've built so far
             if (line == "")
@@ -303,7 +303,7 @@ public class Day4() : Solution("4")
         return passports;
     }
 
-    protected override long Part2()
+    protected override IAnswer Part2()
     {
         var passports = GetPassports();
         var validPassports = 0;
@@ -319,6 +319,6 @@ public class Day4() : Solution("4")
             }
         }
 
-        return validPassports;
+        return new Answer<int>(validPassports,"Part 2");
     }
 }

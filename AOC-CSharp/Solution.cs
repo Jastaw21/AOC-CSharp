@@ -1,34 +1,53 @@
-﻿namespace _2020;
+﻿using System.Numerics;
+
+namespace _2020;
+
+public interface IAnswer
+{
+    public void Print();
+}
+
+public class  Answer<T>(T answer, string Part) : IAnswer
+    where T : INumber<T> {
+    
+    public T Value { get; } = answer;
+    public string Part { get; } = Part;
+    public void Print()
+    {
+        Console.WriteLine($"{Part} : {Value}");
+    }
+}
+
 
 public class Solution
 {
     protected Solution(string day_)
     {
-        day = day_;
-        data = new FileReader("Day" + day_);
+        Day = day_;
+        Data = new FileReader("Day" + day_);
     }
 
-    public string day { get; }
+    public string Day { get; }
 
-    public int dayInt()
+    public int DayInt()
     {
-        return int.Parse(day);
+        return int.Parse(Day);
     }
-    protected FileReader data { get; }
+    protected FileReader Data { get; }
 
-    protected virtual long Part1()
+    protected virtual IAnswer Part1()
     {
-        return 0;
+        return new Answer<int>(0,"Part1");
     }
 
-    protected virtual long Part2()
+    protected virtual IAnswer Part2()
     {
-        return 0;
+        return new Answer<int>(0,"Part2");
     }
 
     public void Solve()
     {
-        Console.WriteLine("Part 1: {0}", Part1());
-        Console.WriteLine("Part 2 {0}", Part2());
+        Part1().Print();
+        Part2().Print();
     }
 }
