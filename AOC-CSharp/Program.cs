@@ -9,7 +9,7 @@ namespace _2020
     {
         static void Main(string[] args)
         {
-            List<string> desiredToRun = ["1","2","3","4","5","6","7","8","9","10"];
+            List<string> desiredToRun = ["1","2","3","4","5","6","7","8","9","10","11"];
             var individualDayTypes = Assembly.GetExecutingAssembly()
                 .GetTypes()
                 .Where(t => t.IsClass && !t.IsAbstract && t.IsSubclassOf(typeof(Solution)))
